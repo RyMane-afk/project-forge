@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Project Forge creates unusual coding challenge prompts for practice, portfolios, jams, and team warmups."
+    >
+    <meta name="theme-color" content="#10151a">
+    <title>Project Forge</title>
+    <link rel="icon" href="assets/project-forge-art.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar" aria-label="Project">
+        <a class="brand" href="#" aria-label="Project Forge home">
+          <img src="assets/project-forge-art.png" alt="" class="brand-art">
+          <span>
+            <span class="brand-name">Project Forge</span>
+            <span class="brand-kicker">Challenge generator</span>
+          </span>
+        </a>
+        <div class="status-pill" aria-label="Publishing target">GitHub Pages ready</div>
+      </header>
+
+      <main class="workspace">
+        <section class="generator-panel" aria-labelledby="challenge-title">
+          <div class="challenge-stage">
+            <div class="challenge-meta">
+              <span id="challenge-code">FORGE-000</span>
+              <span id="challenge-difficulty">Standard</span>
+              <span id="challenge-duration">Weekend build</span>
+            </div>
+
+            <h1 id="challenge-title">Build a weather app where every city is represented by a Pokemon.</h1>
+
+            <div class="challenge-ingredients" aria-label="Challenge ingredients">
+              <span id="ingredient-product">Weather app</span>
+              <span id="ingredient-twist">Pokemon city avatars</span>
+              <span id="ingredient-constraint">Public API only</span>
+            </div>
+
+            <div class="brief-grid">
+              <section class="brief-section">
+                <h2>Core Rules</h2>
+                <ul id="rule-list"></ul>
+              </section>
+              <section class="brief-section">
+                <h2>Bonus Forge</h2>
+                <p id="bonus-text"></p>
+              </section>
+            </div>
+
+            <div class="action-row" aria-label="Challenge actions">
+              <button class="primary-action" id="forge-button" type="button">
+                <span class="button-mark" aria-hidden="true">></span>
+                Forge New
+              </button>
+              <button id="copy-button" type="button">Copy</button>
+              <button id="save-button" type="button">Save</button>
+              <button id="export-button" type="button">Export JSON</button>
+            </div>
+
+            <p class="toast" id="toast" role="status" aria-live="polite"></p>
+          </div>
+
+          <aside class="art-panel" aria-label="Project Forge artwork">
+            <img src="assets/project-forge-art.png" alt="A futuristic forge shaping glowing code brackets">
+          </aside>
+        </section>
+
+        <aside class="control-panel" aria-label="Generator controls">
+          <section class="tool-section">
+            <h2>Difficulty</h2>
+            <div class="segmented-control" role="radiogroup" aria-label="Difficulty">
+              <label>
+                <input type="radio" name="difficulty" value="warmup">
+                <span>Warm-up</span>
+              </label>
+              <label>
+                <input type="radio" name="difficulty" value="standard" checked>
+                <span>Standard</span>
+              </label>
+              <label>
+                <input type="radio" name="difficulty" value="boss">
+                <span>Boss Fight</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="tool-section">
+            <div class="field-row">
+              <label for="stack-select">Stack</label>
+              <select id="stack-select">
+                <option value="any">Any stack</option>
+                <option value="frontend">Frontend</option>
+                <option value="fullstack">Full-stack</option>
+                <option value="aiapi">AI or API</option>
+                <option value="game">Game</option>
+                <option value="data">Data</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <label for="duration-range">Scope</label>
+              <input id="duration-range" type="range" min="1" max="5" value="3">
+              <span id="duration-label">Weekend build</span>
+            </div>
+
+            <div class="field-row">
+              <label for="seed-input">Seed word</label>
+              <input id="seed-input" type="text" maxlength="24" placeholder="space, music, maps">
+            </div>
+
+            <label class="check-row">
+              <input id="weirdness-toggle" type="checkbox" checked>
+              <span>Allow weird twists</span>
+            </label>
+          </section>
+
+          <section class="tool-section">
+            <h2>Lock Parts</h2>
+            <label class="check-row">
+              <input id="lock-product" type="checkbox">
+              <span>Product</span>
+            </label>
+            <label class="check-row">
+              <input id="lock-twist" type="checkbox">
+              <span>Twist</span>
+            </label>
+            <label class="check-row">
+              <input id="lock-constraint" type="checkbox">
+              <span>Constraint</span>
+            </label>
+          </section>
+
+          <section class="tool-section library-section">
+            <div class="tabs" role="tablist" aria-label="Challenge library">
+              <button id="history-tab" class="tab-button active" type="button" role="tab" aria-selected="true" aria-controls="history-list">History</button>
+              <button id="saved-tab" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="saved-list">Saved</button>
+            </div>
+            <div id="history-list" class="library-list" role="tabpanel" aria-labelledby="history-tab"></div>
+            <div id="saved-list" class="library-list hidden" role="tabpanel" aria-labelledby="saved-tab"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
